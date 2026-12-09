@@ -80,17 +80,17 @@ employee name.
 
    ========================================================= */
 
--- 1. Distinct Values:
+/* -- 1. Distinct Values:-- */
 select
 distinct salary
 from employees ;
 
--- 2. Alias (AS):
+/* -- 2. Alias (AS):  -- */
 select age as employee_age,
 salary as employee_salary
 from employees;
 
--- 3. Where Clause & Operators:
+/* -- 3. Where Clause & Operators: -- */
  select *
  from employees
  where salary>50000
@@ -101,19 +101,19 @@ from employees;
  where designetion is null
  or designetion=' ';
  
- -- Sorting and Grouping Data:
--- 1. ORDER BY:
+/* -- Sorting and Grouping Data: -- */
+/* -- 1. ORDER BY:
 select*
 from employees
 order by department_id asc,salary desc;
--- 2. LIMIT:
+/* -- 2. LIMIT: -- */
  select*
  from employees 
  where year(hire_date)= 2018
  order by hire_date asc
  limit 5;
  
- -- 3. Aggregate Functions:
+/* -- 3. Aggregate Functions: -- */
  select sum(e.salary)
  from employees e 
  join departments d on e. department_id=d.department_id
@@ -122,7 +122,7 @@ order by department_id asc,salary desc;
  select min(age) as min_age
  from employees;
  
- -- 4. GROUP BY:
+ /* -- 4. GROUP BY: -- */
  
  select l.location,max(e.salary) as max_salary
  from employees e 
@@ -136,7 +136,7 @@ order by department_id asc,salary desc;
  where designetion like '%Analyst%'
  group by designetion;
  
- -- 5. HAVING:
+ /* -- 5. HAVING: -- */
  SELECT d.department_name,
        COUNT(e.employee_id) AS employee_count
 FROM Departments d
@@ -153,22 +153,22 @@ WHERE e.gender = 'F'
 GROUP BY l.location_id, l.location
 HAVING AVG(e.age) < 30;
 
--- Joins:
--- 1. Inner Join:
+/* -- Joins: -- */
+/* -- 1. Inner Join: -- */
 SELECT e.employee_name,
        e.designetion,
        d.department_name
 FROM Employees e
 INNER JOIN Departments d ON e.department_id = d.department_id;
 
--- 2. Left Join:
+/* -- 2. Left Join: -- */
 SELECT d.department_name,
        COUNT(e.employee_id) AS total_employees
 FROM Departments d
 LEFT JOIN Employees e ON d.department_id = e.department_id
 GROUP BY d.department_id, d.department_name;
 
--- 3. Right Join:
+/* -- 3. Right Join: -- */
 SELECT l.location,
        e.employee_name
 FROM Employees e
