@@ -80,7 +80,7 @@ employee name.
 
    ========================================================= */
 
-/* -- 1. Distinct Values:-- */
+/* --- 1. Distinct Values:--- */
 select
 distinct salary
 from employees ;
