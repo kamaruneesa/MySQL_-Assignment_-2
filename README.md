@@ -75,28 +75,28 @@ location. If no employees are assigned to a location, display NULL for
 employee name.
 ----
 ----
-/* =========================================================
+## =========================================================
    MySQL Assignment 2 - Querying Data
 
-   ========================================================= */
+   ========================================================= 
 
-/* --- 1. Distinct Values:--- */
-select
+## --- 1. Distinct Values:--- 
+```select
 distinct salary
-from employees ;
+from employees ;```
 
-/* -- 2. Alias (AS):  -- */
-select age as employee_age,
+## -- 2. Alias (AS):  -- 
+```select age as employee_age,
 salary as employee_salary
-from employees;
+from employees;```
 
-/* -- 3. Where Clause & Operators: -- */
- select *
+## -- 3. Where Clause & Operators: --
+``` select *
  from employees
  where salary>50000
- and hire_date< '2016-01-01';
+ and hire_date< '2016-01-01';```
  
- update employees
+ ** update employees **
  set designetion ='Data scientist'
  where designetion is null
  or designetion=' ';
